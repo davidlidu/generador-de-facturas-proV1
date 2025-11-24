@@ -1,0 +1,21 @@
+name: generador-facturas-pro
+
+services:
+  backend:
+    context: .
+    dockerfile: deploy/backend/Dockerfile
+    env_file: backend/.env
+    ports:
+      - "3001:3001"
+    deploy:
+      restart_policy: always
+  frontend:
+    context: .
+    dockerfile: deploy/frontend/Dockerfile
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+    deploy:
+      restart_policy: always
+
